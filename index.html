@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOCTA · 웹툰 랭킹</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#faf9fa;font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--pink:#ff547a;word-break:keep-all}a,button{color:inherit;text-decoration:none}button,input{background:none;border:0;font:inherit;cursor:pointer;padding:0;color:inherit}svg{width:23px;height:23px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid #29292f}nav,main,footer{width:min(1120px,90%);margin:auto}nav,.row,.stats,footer,.actions{display:flex;align-items:center}nav{height:76px;gap:26px}.logo{font:italic 1000 29px Arial;letter-spacing:-1.4px;display:flex;align-items:center;gap:7px}.logo svg{color:var(--pink);width:34px;height:34px;stroke:none;fill:currentColor}.actions{gap:22px;margin-left:auto}button:hover,.active,.back:hover{color:var(--pink)}.row{justify-content:space-between;gap:14px;margin:48px 0 24px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.4px}h1 i{color:var(--pink);font:italic 900 31px Arial;letter-spacing:-1px}#tabs{display:flex;gap:8px}#tabs button,.sort{border-radius:30px;padding:9px 17px;background:#232328;color:#c2c1c8;font-size:14px}#tabs .on{background:#fafafa;color:#151519;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.cover{position:relative;overflow:hidden;border-radius:16px;aspect-ratio: .89;background:#242427}.cover img{width:100%;height:100%;object-fit:cover;transition:.35s}.card:hover img{transform:scale(1.04)}.cover:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#08070dba)}.rank{position:absolute;bottom:-9px;left:15px;font:bold italic 104px/1 Arial;z-index:1;letter-spacing:-6px}.age{position:absolute;background:#eb324e;top:14px;right:14px;border-radius:50%;font:bold 14px/28px Arial;width:28px;text-align:center}
+h2{font-size:23px;letter-spacing:-.9px;margin:19px 0 8px}.by,.stats,footer,.back{color:#aaa9b3;font-size:14px}.by span{color:#56565c;margin:0 9px}.stats{gap:17px;margin-top:16px;font-size:14px;color:#cccbd2}.stats svg{width:17px;height:17px;margin-right:5px;vertical-align:-3px}.stats b{color:#fff}.stats b svg{color:#ffbc48;fill:currentColor}.card p,.info p{font-size:15px;color:#c2c1cb;line-height:1.7;margin-top:17px;letter-spacing:-.35px}.card:hover h2{color:var(--pink)}
+footer{margin-top:72px;border-top:1px solid #2c2c32;padding:32px 0 55px;justify-content:space-between;font-size:12px}footer button{border:1px solid #39393f;padding:9px;border-radius:50%}main{min-height:70vh}#search{display:block;width:100%;background:#232328;padding:15px;border-radius:10px;margin-bottom:22px;cursor:text}#search[hidden]{display:none}
+.back{display:inline-block;margin:30px 0}.detail{max-width:860px;margin:auto}.info{display:flex;gap:36px;align-items:center}.info .cover{width:32%;flex:none}.info .by{margin-top:10px}.save{background:var(--pink);color:#fff!important;font-weight:bold;padding:12px 23px;border-radius:10px;margin-top:20px}.save svg{width:19px;margin-right:8px}.saved{background:#34343c}.saved svg{fill:currentColor}.detail h2{margin:0;font-size:21px}.detail .row{margin-bottom:15px}ol{list-style:none;margin:0;padding:0;border-top:1px solid #44444b}li{padding:23px 4px;border-bottom:1px solid #2b2b32}li span{display:inline-block;width:65px;color:#aaa9b3;font-size:14px}
+@media(max-width:850px){.grid{gap:16px}.stats{gap:9px;font-size:13px}.stats svg{margin-right:3px}.rank{font-size:80px}h2{font-size:20px}}
+@media(max-width:730px){nav{height:62px}.logo{font-size:24px}.logo svg{width:28px}.grid{grid-template-columns:1fr;gap:38px}.cover{aspect-ratio:1.1}.row{margin:29px 0 18px;flex-wrap:wrap}h1,h1 i{font-size:24px}#tabs{gap:5px}#tabs button{padding:7px 12px;font-size:13px}.stats{gap:18px;margin-top:12px}.card p{margin-top:12px}h2{margin-top:14px;font-size:22px}.info{display:block}.info .cover{width:100%;margin-bottom:20px}.save{width:100%}.back{margin:22px 0}.rank{bottom:-4px}.detail .row{margin-top:36px}}
+@media(max-width:730px), (pointer:coarse) and (max-width:1024px){
+ body{padding-top:calc(128px + env(safe-area-inset-top,0px));background:radial-gradient(ellipse 85% 150px at 25% 0,#351922,transparent) no-repeat #101013}
+ nav{height:56px}
+ .actions{gap:6px;margin-right:-10px}
+ .actions>*{display:grid;place-items:center;width:44px;height:44px}
+ .row{margin:20px 0 16px}
+ #tabs button{min-height:36px}
+}
+@media(max-width:370px){.row{gap:10px}h1,h1 i{font-size:21px}#tabs button{padding:7px 9px}}
+</style>
+<header><nav><a class="logo" href="#"><svg viewBox="0 0 36 36"><path d="M23 2a16 16 0 1 0 11 20A14 14 0 0 1 23 2"/><path d="M27 1Q27 10 36 10Q27 10 27 19Q27 10 18 10Q27 10 27 1"/></svg>NOCTA</a><div class="actions"><button id="find" aria-label="검색"></button><a href="#saved" id="shelf" aria-label="관심 작품"></a></div></nav></header>
+<main></main><footer>© NOCTA WEBTOON<button aria-label="맨 위로" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></footer>
+<script>
+const works=[
+['너를 그린 밤','서재윤','로맨스','9.98','1,284만','38.6만','마감에 쫓긴 웹툰 작가 도하가 소꿉친구 해원에게 포즈를 부탁했다. 그날 밤 이후, 도하는 두 사람이 친구로 돌아가는 마지막 컷을 그리지 못한다.','마감 사흘 전|딱 한 컷만|익숙한 비밀번호|맥주 두 캔|어디까지가 연기야|지우지 못한 스케치|휴재 공지|네가 본 원고|친구로 남는 결말|다시 그린 밤'],
+['컷 사인 이후','정은혜','BL','9.96','987만','29.4만','헤어진 지 3년, 배우 이현과 태오는 연인 역으로 다시 만난다. 첫 촬영에서 태오가 건넨 대사는 두 사람만 아는 이별의 한마디였다.','대본 리딩|상대역|첫 번째 테이크|대본에 없는 말|분장실에서|3년 전 그날|비공개 촬영|삭제된 장면|마지막 리허설|컷 사인 이후'],
+['불순한 동맹','한이서','로맨스','9.93','752만','21.8만','약혼자의 외도를 목격한 유라는 그 자리에서 낯선 남자에게 키스를 제안한다. 다음 날, 그가 파혼 협상을 맡은 상대측 변호사로 나타났다.','약혼식 전야|낯선 남자|상대측 대리인|협상 조건|거짓말의 대가|같은 편|호텔 바에서|계약 위반|먼저 선을 넘은 건|동맹의 끝']
+]
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',heart=svg('M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z'),eye=svg('M1 12Q12-4 23 12 12 28 1 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),star=svg('M12 2 15 9 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 9Z')
+const main=document.querySelector('main'),find=document.querySelector('#find'),shelf=document.querySelector('#shelf')
+find.innerHTML=svg('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6');shelf.innerHTML=heart
+let saved=[],genre='전체',query='',pos=0
+try{saved=JSON.parse(localStorage.nocta||'[]')}catch{}
+function cover(i,rank){return '<div class="cover"><img alt="'+works[i][0]+' 표지" src="'+(i+1)+'.webp"><span class="age">19</span>'+(rank?'<div class="rank">'+(i+1)+'</div>':'')+'</div>'}
+function meta([title,name,g,r,v,h]){return '<div class="by">'+name+'<span>·</span>'+g+'</div><div class="stats"><b aria-label="별점 '+r+'">'+star+r+'</b><div aria-label="조회수 '+v+'">'+eye+v+'</div><div aria-label="관심수 '+h+'">'+heart+h+'</div></div>'}
+function render(){
+let hash=location.hash,book=hash==='#saved',i=Number(hash.slice(1))-1,w=works[i]
+shelf.className=book?'active':''
+document.title=(w?w[0]:book?'관심 작품':'웹툰 랭킹')+' | NOCTA'
+if(w){
+main.innerHTML='<div class="detail"><a class="back" href="'+(last||'#')+'">〈　목록으로</a><div class="info">'+cover(i,false)+'<section><h1>'+w[0]+'</h1>'+meta(w)+'<p>'+w[6]+'</p><button class="save"></button></section></div><div class="row"><h2>전체 10화</h2><button class="sort"></button></div><ol></ol></div>'
+let btn=main.querySelector('.save'),sort=main.querySelector('.sort'),asc=true
+function state(){btn.className='save'+(saved.includes(i)?' saved':'');btn.innerHTML=heart+(saved.includes(i)?'관심 작품 해제':'관심 작품 추가')}
+btn.onclick=()=>{saved=saved.includes(i)?saved.filter(n=>n!==i):saved.concat(i);try{localStorage.nocta=JSON.stringify(saved)}catch{}state()};state()
+function list(){sort.textContent=asc?'↑ 첫화부터':'↓ 최신화부터';let a=w[7].split('|').map((t,n)=>'<li><span>'+(n+1)+'화</span>'+t+'</li>');main.querySelector('ol').innerHTML=(asc?a:a.reverse()).join('')}
+sort.onclick=()=>{asc=!asc;list()};list();scrollTo(0,0);return}
+last=hash
+main.innerHTML='<div class="row"><h1>'+(book?'관심 작품':'웹툰 랭킹 <i>TOP 3</i>')+'</h1><div id="tabs"></div></div><input id="search" type="search" aria-label="작품명 또는 작가명 검색" placeholder="작품명 또는 작가명 검색" hidden><div class="grid"></div>'
+let input=main.querySelector('input'),tabs=main.querySelector('#tabs')
+function cards(){main.querySelector('.grid').innerHTML=works.map((w,i)=>(!book||saved.includes(i))&&(genre==='전체'||genre===w[2])&&(w[0]+w[1]).replaceAll(' ','').includes(query.replaceAll(' ',''))?'<a class="card" href="#'+(i+1)+'">'+cover(i,true)+'<h2>'+w[0]+'</h2>'+meta(w)+'<p>'+w[6]+'</p></a>':'').join('')||'<p>'+(book&&!saved.length?'작품 상세에서 하트를 눌러 관심 작품을 담아보세요.':'조건에 맞는 작품이 없어요.')+'</p>'}
+for(let g of ['전체','로맨스','BL']){let b=document.createElement('button');b.textContent=g;b.className=g===genre?'on':'';b.onclick=()=>{genre=g;tabs.querySelector('.on').className='';b.className='on';cards()};tabs.append(b)}
+input.hidden=!query;input.value=query;input.oninput=()=>{query=input.value;cards()};cards();scrollTo(0,pos)}
+let last=''
+history.scrollRestoration='manual'
+main.onclick=e=>{if(e.target.closest('.card'))pos=scrollY}
+shelf.onclick=document.querySelector('.logo').onclick=()=>{pos=0;genre='전체';query='';if(!works[Number(location.hash.slice(1))-1])render()}
+find.onclick=()=>{if(!main.querySelector('input')){history.pushState(null,'','#');genre='전체';pos=0;query='';render()}let input=main.querySelector('input');input.hidden=!input.hidden;if(input.hidden){input.value='';input.oninput()}else{scrollTo(0,0);input.focus()}}
+window.onhashchange=render;render()
+</script></html>
